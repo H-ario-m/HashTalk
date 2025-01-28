@@ -1,0 +1,9 @@
+{
+  "name": "hashtalk",
+  "author": "Anshuman",
+  "description": "Global Chat App powered by Blockchain",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.0",
+    "hardhat": "^2.26.1"
+  }
+}
