@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HashTalk | Blockchain Chat</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <meta name="description" content="Global Decentralized Chat App powered by Blockchain">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+            },
+            colors: {
+              slate: {
+                850: '#151e2e',
+                900: '#0f172a',
+                950: '#020617',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      .hide-scrollbar::-webkit-scrollbar { display: none; }
+      .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      .glass {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .glass-input {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans antialiased overflow-hidden selection:bg-indigo-500 selection:text-white">
+    
+    <!-- Background Gradient Elements -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 bg-slate-950 pointer-events-none">
+      <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-purple-900/20 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-indigo-900/20 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto h-dvh flex flex-col md:border-x md:border-slate-800/50 bg-slate-900/30 backdrop-blur-sm shadow-2xl relative">
+      
+      <!-- Header -->
+      <header class="px-6 py-4 glass border-b border-slate-800/50 flex justify-between items-center z-20">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">HashTalk</h1>
+            <p class="text-[10px] text-slate-500 tracking-wider font-medium">BY ANSHUMAN</p>
+          </div>
+        </div>
+        <button
+          class="px-5 py-2 text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg transition-all duration-300 border border-slate-700 hover:border-slate-600 shadow-lg hover:shadow-indigo-500/10 active:scale-95"
+          onclick="login()"
+          id="login"
+        >
+          Connect Wallet
+        </button>
+      </header>
+
+      <!-- Chat Area -->
+      <main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 scroll-smooth hide-scrollbar relative" id="messages">
+        <!-- Empty State / Welcome -->
+        <div class="flex flex-col justify-center items-center h-full text-center space-y-4 animate-fade-in" id="alert">
+          <div class="w-20 h-20 rounded-full bg-slate-800/50 flex items-center justify-center mb-4 ring-1 ring-slate-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-200">Wallet Locked</h2>
+          <p class="text-slate-400 max-w-sm">
+            Please connect your <span class="font-bold text-orange-400">MetaMask</span> wallet to access the decentralized end-to-end global chat.
+          </p>
+        </div>
+      </main>
+
+      <!-- Identity Bar -->
+      <div class="px-6 py-2 bg-slate-900/80 border-t border-slate-800/50 text-xs flex justify-between items-center backdrop-blur-md hidden" id="identity">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="text-slate-400">Connected as</span>
+        </div>
+        <code class="font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20" id="address">0x...</code>
+      </div>
+
+      <!-- Footer / Input -->
+      <footer class="p-4 glass border-t border-slate-800/50 z-20">
+        <div class="flex items-center gap-3 max-w-full">
+          <input
+            type="text"
+            placeholder="Type your message..."
+            id="text"
+            autofocus
+            class="flex-1 glass-input text-sm text-white placeholder-slate-500 rounded-xl px-5 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500/50 transition-all shadow-inner"
+          />
+          <button
+            class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/20 active:scale-95 transition-all duration-300 flex items-center gap-2 group"
+            onclick="send()"
+          >
+            <span>Send</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+            </svg>
+          </button>
+        </div>
+        <div class="mt-3 text-center">
+            <p class="text-[10px] text-slate-600 hover:text-slate-500 transition-colors cursor-default">
+              Secured by Ethereum Blockchain • Powered by HashTalk
+            </p>
+        </div>
+      </footer>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.15.0/ethers.umd.min.js" type="application/javascript"></script>
+    <script src="scripts/abi.js"></script>
+    <script src="scripts/ethers.js"></script>
+  </body>
+</html>
