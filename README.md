@@ -1,11 +1,11 @@
-# HashTalk 🚀
+# HashTalk 
 ### Decentralized Global Chat App powered by Blockchain
 
-**HashTalk** is a secure, decentralized chat application built on the Ethereum blockchain. Unlike traditional apps that store messages in a central database (like WhatsApp or Telegram), ![HashTalk Preview](image.png)s every message directly on the blockchain, making them **immutable** and **uncensorable**.
-
+**HashTalk** is a secure, decentralized chat application built on the Ethereum blockchain. Unlike traditional apps that store messages in a central database (like WhatsApp or Telegram),every message directly on the blockchain, making them **immutable** and **uncensorable**.
+ ![HashTalk Preview](image.png) 
 ---
 
-### 📚 How It Works
+###  How It Works
 
 1.  **The Smart Contract (`Chat.sol`)**:
     -   This is the "backend" logic written in Solidity.
